@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="turbo-root" content="/optum-gx">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849360240084">
+
+    <!-- See retype.com -->
+    <meta name="generator" content="Retype 4.6.0">
+
+    <!-- Primary Meta Tags -->
+    <title>8 Factor of Safety</title>
+    <meta name="title" content="8 Factor of Safety">
+    <meta name="description" content="While Load Multiplier deals with the problem of determining the ultimate magnitude of a set of reference loads, Factor of Safety analysis deals with the complementary problem of determining the strength necessary to prevent collapse given a set of actual loads.">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://docs.optumce.com/optum-gx/analysis/factor-of-safety/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://docs.optumce.com/optum-gx/sitemap.xml">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://docs.optumce.com/optum-gx/analysis/factor-of-safety/">
+    <meta property="og:title" content="8 Factor of Safety">
+    <meta property="og:description" content="While Load Multiplier deals with the problem of determining the ultimate magnitude of a set of reference loads, Factor of Safety analysis deals with the complementary problem of determining the strength necessary to prevent collapse given a set of actual loads.">
+    <meta property="og:site_name" content="">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://docs.optumce.com/optum-gx/analysis/factor-of-safety/">
+    <meta name="twitter:title" content="8 Factor of Safety">
+    <meta name="twitter:description" content="While Load Multiplier deals with the problem of determining the ultimate magnitude of a set of reference loads, Factor of Safety analysis deals with the complementary problem of determining the strength necessary to prevent collapse given a set of actual loads.">
+
+    <!-- Alternate Markdown -->
+    <link rel="alternate" type="text/markdown" href="https://docs.optumce.com/optum-gx/analysis/factor-of-safety.md">
+
+    <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
+
+    <link href="../../resources/css/retype.css?v=4.6.0.849360240084" rel="stylesheet">
+
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849360240084" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849360240084" data-turbo-eval="false" defer></script>
+    <link href="../../resources/css/katex.css?v=4.6.0" rel="stylesheet">
+    <script id="katex-js" data-cfasync="false" src="../../resources/js/katex.js?v=4.6.0" defer></script>
+
+    <style>
+        /* Images */
+        figure.content-center {
+            /* max-width: 860px; */
+            /* max-width: 600px; */
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        #relight {
+            display: inline !important;
+        }
+
+        .dark #relight {
+            display: none !important;
+        }
+
+        #redark {
+            display: none !important;
+        }
+
+        .dark #redark {
+            display: inline !important;
+        }
+
+        .katex .mathsf,
+        .katex .textsf {
+            font-family: Inter var, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+            font-size: 1rem;
+        }
+
+        /* Custom caption for figures and tables */
+        .custom-caption {
+            font-size: 0.875rem;
+            text-align: center;
+            color: rgb(158, 158, 158);
+            margin-top: -1.5rem;
+        }
+
+        /* Description list */
+        .retype-markdown dt {
+            float: initial !important;
+        }
+
+        .retype-markdown dd {
+            margin-left: 1.5rem !important;
+            padding: 0 !important;
+            border: none !important;
+            font-weight: 300;
+            width: auto !important;
+        }
+
+        .retype-markdown dt {
+            border: none !important;
+            padding: 0 !important;
+            font-weight: 700 !important;
+            width: auto !important;
+        }
+
+        .retype-markdown dt:first-child {
+            padding-top: 0 !important;
+        }
+    </style>
+</head>
+<body>
+    <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
+    <div class="absolute bottom-0 left-0" style="top: 5rem; right: 50%"></div>
+
+    <header id="retype-header" class="sticky top-0 z-30 flex w-full h-16 bg-header-bg border-b border-header-border md:h-20">
+        <div class="container relative flex items-center justify-between pr-6 grow md:justify-start">
+            <!-- Mobile menu button skeleton -->
+            <button v-cloak class="skeleton retype-mobile-menu-button flex items-center justify-center shrink-0 overflow-hidden dark:text-white focus:outline-hidden rounded-full w-10 h-10 ml-3.5 md:hidden"><svg xmlns="http://www.w3.org/2000/svg" class="mb-px shrink-0" width="24" height="24" viewBox="0 0 24 24" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor"><path d="M2 4h20v2H2zM2 11h20v2H2zM2 18h20v2H2z"></path></g></svg></button>
+            <div v-cloak id="retype-sidebar-left-toggle-button"></div>
+    
+            <!-- Logo -->
+            <div class="flex items-center justify-between h-full py-2 md:w-75">
+                <div class="flex items-center px-2 md:px-6">
+                    <a id="docs-hub-link" href="https://optumce.com/">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="30" viewBox="0 0 12 30" fill="currentColor" aria-label="Home" focusable="false" role="img">
+                            <path d="M10.6763 23.0822C10.4303 23.328 10.0967 23.4661 9.74885 23.4661C9.40103 23.4661 9.06744 23.328 8.82135 23.0822L1.38384 15.6447C1.13806 15.3986 1 15.065 1 14.7172C1 14.3694 1.13806 14.0358 1.38384 13.7897L8.82135 6.35222C9.0703 6.1205 9.39939 5.99432 9.73945 6.0002C10.0795 6.00607 10.404 6.14354 10.6448 6.38372C10.885 6.62452 11.0225 6.94906 11.0284 7.28912C11.0342 7.62917 10.9081 7.95826 10.6763 8.20722L4.16635 14.7172L10.6763 21.2272C10.9221 21.4733 11.0602 21.8069 11.0602 22.1547C11.0602 22.5025 10.9221 22.8361 10.6763 23.0822Z" />
+                        </svg>
+                    </a>
+                    <a id="retype-branding-logo" href="https://docs.optumce.com/optum-gx/" class="flex items-center leading-snug text-2xl">
+                        <span class="grow-0 shrink-0 overflow-hidden">
+                            <img class="max-h-10 dark:hidden md:inline-block" src="../../static/header/optumce-docs-logo-light.png" alt="" width="180" height="37">
+                            <img class="max-h-10 hidden dark:inline-block" src="../../static/header/optumce-docs-logo-dark.png" alt="" width="180" height="37">
+                        </span>
+                    </a>
+                </div>
+    
+                <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
+            </div>
+    
+            <div class="flex justify-between md:grow">
+                <!-- Top Nav -->
+                <nav id="retype-header-nav" class="hidden md:flex">
+                    <ul class="flex flex-col mb-4 md:pl-16 md:mb-0 md:flex-row md:items-center">
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="../../">
+                                <img class="block shrink-0 mr-1.5" width="18" height="18" alt="" aria-hidden="true" src="../../static/header/gx-logo.png">
+                                <span>OPTUM GX</span>
+                            </a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="../../python/">
+                                <img class="block shrink-0 mr-1.5" width="18" height="18" alt="" aria-hidden="true" src="../../static/header/python-logo.png">
+                                <span>OPTUM GX Python</span>
+                            </a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://docs.optumce.com/optum-cs">
+                                <img class="block shrink-0 mr-1.5" width="18" height="18" alt="" aria-hidden="true" src="../../static/header/cs-logo.png">
+                                <span>OPTUM CS</span>
+                            </a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://docs.optumce.com/optum-g2g3">
+                                <img class="block shrink-0 mr-1.5" width="18" height="18" alt="" aria-hidden="true" src="../../static/header/g2g3-logos.png">
+                                <span>OPTUM G2/G3</span>
+                            </a>
+                        </li>
+    
+                    </ul>
+                </nav>
+    
+                <div v-cloak class="flex justify-end grow">
+                    <div id="retype-mobile-search-button"></div>
+                    <doc-search-desktop></doc-search-desktop>
+    
+                    <doc-theme-switch class="lg:ml-2"></doc-theme-switch>
+                    <doc-history></doc-history>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div id="retype-container" class="container relative flex bg-white">
+        <!-- Sidebar Skeleton -->
+        <div v-cloak class="fixed flex flex-col shrink-0 duration-300 ease-in-out bg-sidebar-left-bg border-sidebar-left-border sidebar top-20 w-75 border-r h-screen md:sticky transition-transform skeleton">
+        
+            <div class="flex items-center h-16 px-6">
+                <input id="retype-filter-input-mock" class="w-full h-10 pl-8 px-3 py-2 transition-colors duration-200 ease-linear bg-filter-bg border border-filter-border rounded-lg shadow-none md:text-sm hover:border-filter-border-hover focus:outline-hidden focus:border-filter-border-focus placeholder-filter-placeholder" type="text">
+            </div>
+        
+            <div class="pl-6 mt-1 mb-4">
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            </div>
+        
+            <div class="shrink-0 mt-auto bg-transparent dark:border-base-border">
+                <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                    <span class="text-xs whitespace-nowrap">Powered by</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Sidebar component -->
+        <doc-sidebar v-cloak>
+            <template #sidebar-footer>
+                <div class="shrink-0 mt-auto border-t md:bg-transparent md:border-none dark:border-base-border">
+        
+                    <div class="py-3 px-6 md:hidden border-b dark:border-base-border">
+                        <nav>
+                            <ul class="flex flex-wrap justify-center items-center">
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="../../">
+                                        <img class="block shrink-0 mr-1.5" width="18" height="18" alt="" aria-hidden="true" src="../../static/header/gx-logo.png">
+                                        <span>OPTUM GX</span>
+                                    </a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="../../python/">
+                                        <img class="block shrink-0 mr-1.5" width="18" height="18" alt="" aria-hidden="true" src="../../static/header/python-logo.png">
+                                        <span>OPTUM GX Python</span>
+                                    </a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://docs.optumce.com/optum-cs">
+                                        <img class="block shrink-0 mr-1.5" width="18" height="18" alt="" aria-hidden="true" src="../../static/header/cs-logo.png">
+                                        <span>OPTUM CS</span>
+                                    </a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://docs.optumce.com/optum-g2g3">
+                                        <img class="block shrink-0 mr-1.5" width="18" height="18" alt="" aria-hidden="true" src="../../static/header/g2g3-logos.png">
+                                        <span>OPTUM G2/G3</span>
+                                    </a>
+                                </li>
+        
+                            </ul>
+                        </nav>
+                    </div>
+        
+                    <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                        <span class="text-xs whitespace-nowrap">Powered by</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                    </a>
+                </div>
+            </template>
+        </doc-sidebar>
+
+        <div class="grow min-w-0 bg-body-bg">
+            <!-- Render "toolbar" template here on api pages --><!-- Render page content -->
+<div class="flex">
+    <div id="retype-main" class="min-w-0 p-4 grow md:px-16">
+        <main class="relative pb-12 lg:pt-2">
+            <div class="relative retype-markdown" id="retype-content">
+                <!-- Rendered if sidebar right is enabled -->
+                <div id="retype-sidebar-right-toggle"></div>
+                <doc-page-actions></doc-page-actions>
+
+                <!-- Page content  -->
+<h1 id="8-factor-of-safety">8 Factor of Safety</h1>
+<div id="sec-factor-of-safety"></div>
+<p>While Load Multiplier deals with the problem of determining the ultimate magnitude of a set of reference loads, Factor of Safety analysis deals with the complementary problem of determining the strength necessary to prevent collapse given a set of actual loads.</p>
+<p>The Factor of Safety analysis in Optum GX proceeds by computing a strength reduction factor by which the material parameters need to be reduced in order to attain a state of incipient collapse. A factor greater than 1 thus implies a stable system while a factor less than 1 implies that additional strength is required to prevent collapse.</p>
+<p>Depending on the model in question, one or more of the parameters are reduced in a particular way that affects the value of the parameters actually leading to collapse. For example, for Mohr-Coulomb, <span class="math">c</span> and <span class="math">\tan{(\phi)}</span> are reduced by the same amount. So for an initial set of <span class="math">c = 10 \text{ kPa}</span> and <span class="math">\phi = 25^{\circ}</span>, a reduction factor equal to 1.3, gives reduced strengths of <span class="math">c_{\mathrm{red}} = c/1.3 = 7.7\text{ kPa}</span> and <span class="math">c_{\mathrm{red}} = \arctan(\tan( 25\deg)/1.3) = 19.7^{\circ}</span>. This reduction strategy is consistent with the commonly used definition of the Factor of Safety (FS):</p>
+<div class="math"><pre translate="no">\text{FS} = \frac{c}{c_{\mathrm{red}}}=\frac{\tan{(\phi)}}{\tan({c_{\mathrm{red}})}} \tag{8.1}</pre></div>
+<p>In other words, the strength reduction factor may be viewed as the Factor of Safety. <doc-anchor-trigger to="#tab-fossolidstrengthreduction">Table 8.1</doc-anchor-trigger> provides an overview of the reduction strategies used for the different models available in Optum GX.</p>
+<div id="tab-fossolidstrengthreduction"></div>
+<retype-table copy-text="| Solid material / strength envelope | Reduced parameters |
+|:---|:---|
+| Mohr-Coulomb | $c,\ \tan(\phi),\ f_t^\ast$ |
+| Mohr-Coulomb Engineering | $c,\ \tan(\phi),\ f_t^\ast$ |
+| Mohr-Coulomb Engineering (Short Term, Drained/Undrained) | $c_u,\ f_t^\ast$ |
+| Multi Mohr-Coulomb | $c_i^{**},\ \tan(\phi_i^{**}),\ f_t^\ast$ |
+| Drucker-Prager | $k,\ M,\ f_t^\ast$ |
+| Hoek-Brown | $\sigma_{\mathrm{ci}},\ m_i$ |
+| Tresca | $c_u,\ f_t^\ast$ |
+| Generalised Tresca | $c_{u,c},\ c_{u,e},\ f_t^\ast$ |
+| AUS | $s_{u,c},\ s_{u,e},\ f_t^\ast$ |
+| NGI-ADP (Ultimate only) | $s_u^A,\ f_t^\ast$ |
+| Modified Cam Clay | $c,\ \tan\phi,\ f_t^\ast$ |
+| HMC | $c,\ \tan\phi,\ f_t^\ast$ |
+| Hardening Soil | $c,\ \tan\phi,\ f_t^\ast$ |
+| Reinforced Concrete (solid) | $f_c,\ f_t,\ f_y$ |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th style="text-align: left;">Solid material / strength envelope</th>
+<th style="text-align: left;">Reduced parameters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Mohr-Coulomb</td>
+<td style="text-align: left;"><span class="math">c,\ \tan(\phi),\ f_t^\ast</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Mohr-Coulomb Engineering</td>
+<td style="text-align: left;"><span class="math">c,\ \tan(\phi),\ f_t^\ast</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Mohr-Coulomb Engineering (Short Term, Drained/Undrained)</td>
+<td style="text-align: left;"><span class="math">c_u,\ f_t^\ast</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Multi Mohr-Coulomb</td>
+<td style="text-align: left;"><span class="math">c_i^{**},\ \tan(\phi_i^{**}),\ f_t^\ast</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Drucker-Prager</td>
+<td style="text-align: left;"><span class="math">k,\ M,\ f_t^\ast</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Hoek-Brown</td>
+<td style="text-align: left;"><span class="math">\sigma_{\mathrm{ci}},\ m_i</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Tresca</td>
+<td style="text-align: left;"><span class="math">c_u,\ f_t^\ast</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Generalised Tresca</td>
+<td style="text-align: left;"><span class="math">c_{u,c},\ c_{u,e},\ f_t^\ast</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">AUS</td>
+<td style="text-align: left;"><span class="math">s_{u,c},\ s_{u,e},\ f_t^\ast</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">NGI-ADP (Ultimate only)</td>
+<td style="text-align: left;"><span class="math">s_u^A,\ f_t^\ast</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Modified Cam Clay</td>
+<td style="text-align: left;"><span class="math">c,\ \tan\phi,\ f_t^\ast</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">HMC</td>
+<td style="text-align: left;"><span class="math">c,\ \tan\phi,\ f_t^\ast</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Hardening Soil</td>
+<td style="text-align: left;"><span class="math">c,\ \tan\phi,\ f_t^\ast</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Reinforced Concrete (solid)</td>
+<td style="text-align: left;"><span class="math">f_c,\ f_t,\ f_y</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<p><sup>*</sup>Tensile strength is only reduced when a tension cut-off is active.<br />
+<sup>**</sup><span class="math">i</span> runs over the active segments of the Multi MC envelope. In the Fit options, the reduction is applied to the respective parameters.</p>
+<div class="custom-caption" style="margin-top:0.4rem"><p><strong>Table 8.1.</strong> Solid material parameters reduced in Factor of Safety analysis.</p>
+</div>
+<p>In addition to the strategy of defining the strength reduction factor in terms of soil parameters, it may also in some cases, be convenient to use the reduction in strength of certain structural element necessary to cause collapse as a measure of the factor of safety of the system. For example, for an excavation supported by a sheet pile wall, the factor of safety could be defined as</p>
+<div class="math"><pre translate="no">\text{FS} = \frac{m_p}{m_{p,red}} \tag{8.2}</pre></div>
+<p>Where <span class="math">m_p</span> is the plastic moment (yield moment).</p>
+<p>The Factor of Safety analysis allows options for reduction in either the strength of the solids according to <doc-anchor-trigger to="#tab-fossolidstrengthreduction">table 8.1</doc-anchor-trigger> or a reduction in the strength of structural elements: Plates, Anchors or Plates and Anchors. The structural reduction strategy is as summarized in <doc-anchor-trigger to="#tab-fosstructuralstrengthreduction">table 8.2</doc-anchor-trigger>.</p>
+<div id="tab-fosstructuralstrengthreduction"></div>
+<retype-table copy-text="| Structural feature | Reduce Strength in | Reduced parameters |
+|:---|:---|:---|
+| General Plate or Sheet Pile, 2D | Plates | $n_{px},\ m_{px}$ |
+| General Plate or Sheet Pile, 3D | Plates | $n_{px},\ n_{py},\ n_{pxy},\ m_{px},\ m_{py},\ m_{pxy}$ |
+| Flat Plate (steel) | Plates | $n_p,\ m_p$ |
+| Flat Plate (concrete), 2D | Plates | $f_t,\ f_c, m_{px}^{+},\ m_{px}^{-}$ |
+| Flat Plate (concrete), 3D | Plates | $f_t,\ f_c,\ m_{px}^{+},\ m_{px}^{-},\ m_{py}^{+},\ m_{py}^{-}$ |
+| Beam, 3D | Plates | $n_p,\ m_{py},\ m_{pz},\ t_p$ |
+| Fixed End Anchor | Anchors | $n_p$ |
+| Connector | Anchors | $n_p$ |
+| Geogrid | — | None |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th style="text-align: left;">Structural feature</th>
+<th style="text-align: left;">Reduce Strength in</th>
+<th style="text-align: left;">Reduced parameters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">General Plate or Sheet Pile, 2D</td>
+<td style="text-align: left;">Plates</td>
+<td style="text-align: left;"><span class="math">n_{px},\ m_{px}</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">General Plate or Sheet Pile, 3D</td>
+<td style="text-align: left;">Plates</td>
+<td style="text-align: left;"><span class="math">n_{px},\ n_{py},\ n_{pxy},\ m_{px},\ m_{py},\ m_{pxy}</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Flat Plate (steel)</td>
+<td style="text-align: left;">Plates</td>
+<td style="text-align: left;"><span class="math">n_p,\ m_p</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Flat Plate (concrete), 2D</td>
+<td style="text-align: left;">Plates</td>
+<td style="text-align: left;"><span class="math">f_t,\ f_c, m_{px}^{+},\ m_{px}^{-}</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Flat Plate (concrete), 3D</td>
+<td style="text-align: left;">Plates</td>
+<td style="text-align: left;"><span class="math">f_t,\ f_c,\ m_{px}^{+},\ m_{px}^{-},\ m_{py}^{+},\ m_{py}^{-}</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Beam, 3D</td>
+<td style="text-align: left;">Plates</td>
+<td style="text-align: left;"><span class="math">n_p,\ m_{py},\ m_{pz},\ t_p</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Fixed End Anchor</td>
+<td style="text-align: left;">Anchors</td>
+<td style="text-align: left;"><span class="math">n_p</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Connector</td>
+<td style="text-align: left;">Anchors</td>
+<td style="text-align: left;"><span class="math">n_p</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Geogrid</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">None</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<div class="custom-caption" style="margin-top:0.4rem"><p><strong>Table 8.2.</strong> Structural strength reduction in Factor of Safety analysis. A number of the structural features have multiple sets of strength parameters. Only the primary set is shown here, as the sets may simply be interconverted.</p>
+</div>
+<p>The uncommon settings in Factor of Safety analysis are:</p>
+<ul>
+<li>
+<p><strong>Seismic Accelerations.</strong> Application of seismic accelerations in the global directions <span class="math">k_x, k_y</span> and <span class="math">k_z</span> in 3D. The seismic factors are applied on the unit weights to give the equivalent static loads. Seismic Accelerations are not available for axisymmetric models.</p>
+</li>
+<li>
+<p><strong>Reduce Strength in</strong> Choose what type of elements to have their strength reduced from options: Solids, Plates, Anchors or Plates and Anchors. The procedure is described in the preceding and the parameters are shown in <doc-anchor-trigger to="#tab-fossolidstrengthreduction">tables 8.1</doc-anchor-trigger> and <doc-anchor-trigger to="#tab-fosstructuralstrengthreduction">8.2</doc-anchor-trigger>.</p>
+</li>
+<li>
+<p><strong>Analysis type.</strong> The Factor of Safety may either be found as the Ultimate, with the factors reduced to a state of incipient collapse or as the Target, where a reduction factor is prescribed and the state it induces is calculated. The Target option requires a completed stage selected under From.</p>
+</li>
+</ul>
+<p>Additionally, the <strong>Time Scope</strong> setting is available when only certain solid materials are in the model: Mohr-Coulomb Engineering, Linear Elastic, Rigid or a combination of the three. For the remaining material models the input parameters implicitly determine the time scope.</p>
+<p>The ultimate approach iterates through trial reduction factors until a suitable threshold is reached. GX can use limit analysis to calculate a collapse multiplier for each trial strength reduction factor. The ultimate factor of safety is the strength reduction factor for which the collapse multiplier is unity. GX uses a bisection-based search when a structural reduction scope is selected, when the model contains Water material, or when the limit analysis procedure fails to return a valid result.</p>
+<p>The Target approach attempts to reduce the strength parameters by the provided Factor of Safety target. An elastoplastic deformation analysis is then carried out starting from the From modelstage’s stress state. The NGI-ADP material model does not have an elastoplastic formulation and it is therefore unavailable for target Factor of Safety.</p>
+<p><em>[To be written: NGI-ADP, the undrained strength ratios are kept fixed as <span class="math">s_u^A</span> is reduced. kept fixed as <span class="math">s_u^A</span> is reduced.]</em></p>
+<hr>
+<p><a href="../">Analysis contents</a></p>
+
+                
+                <!-- Required only on API pages -->
+                <doc-toolbar-member-filter-no-results></doc-toolbar-member-filter-no-results>
+            </div>
+            <footer id="retype-content-footer" class="clear-both">
+            
+            </footer>
+        </main>
+
+        <div id="retype-page-footer" class="print:border-none border-t border-base-border pt-6 mb-8">
+            <footer class="flex flex-wrap items-center justify-between print:justify-center">
+                <div id="retype-footer-links" class="print:hidden">
+                    <ul class="flex flex-wrap items-center text-sm">
+                    </ul>
+                </div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026 - OptumCE | All rights reserved.</p></div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Rendered if sidebar right is enabled -->
+    <!-- Sidebar right skeleton-->
+    <div v-cloak class="fixed top-0 bottom-0 right-0 translate-x-full bg-sidebar-right-bg border-sidebar-right-border lg:sticky lg:border-l lg:shrink-0 lg:pt-6 lg:translate-x-0 sm:w-1/2 lg:w-64 lg:z-0 md:w-104 sidebar-right skeleton">
+        <div class="pl-5">
+            <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+        </div>
+    </div>
+
+    <!-- User should be able to hide sidebar right -->
+    <doc-sidebar-right v-cloak></doc-sidebar-right>
+</div>
+
+        </div>
+    </div>
+
+    <doc-search-mobile></doc-search-mobile>
+    <doc-back-to-top></doc-back-to-top>
+</div>
+
+
+    <div id="retype-overlay-target"></div>
+
+        <script data-cfasync="false">window.__DOCS__ = { "title": "8 Factor of Safety", level: 2, icon: "file", hasPrism: false, hasInstagram: false, hasMermaid: false, hasMath: true, tocDepth: 23, "md": "/analysis/factor-of-safety.md" }</script>
+</body>
+</html>
